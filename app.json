@@ -1,17 +1,24 @@
 {
   "expo": {
-    "name": "waouhconnect",
+    "name": "WAOUH CONNECT",
     "slug": "waouhconnect",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "waouhconnect",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.waouh.connect",
+      "buildNumber": "1.0.0"
     },
     "android": {
+      "package": "com.waouh.connect",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -22,11 +29,10 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
       [
         "expo-splash-screen",
         {
@@ -41,8 +47,15 @@
       ]
     ],
     "experiments": {
-      "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6bf79c7d-d1e4-4a81-b26c-99936e6f8e63"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/6bf79c7d-d1e4-4a81-b26c-99936e6f8e63"
     }
   }
 }

@@ -1,50 +1,113 @@
-# Welcome to your Expo app 👋
+# WAOUH CONNECT - Mise en production iOS et Android
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Application interne entreprise construite avec Expo + React Native + Supabase.
 
-## Get started
+## Prerequis comptes
 
-1. Install dependencies
+- Compte Expo (EAS) connecte: `npx eas login`
+- Compte Apple Developer actif (99 USD/an)
+- Compte Google Play Console actif (25 USD)
+- Projet Supabase de production configure
 
-   ```bash
-   npm install
-   ```
+## Prerequis techniques
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. Installer les dependances:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Verifier le code:
 
-## Learn more
+```bash
+npm run lint
+npm run typecheck
+npm run go-live:preflight
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Verifier les variables:
+- `.env.production`
+- `EXPO_PUBLIC_SUPABASE_URL`
+- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+- `APP_ENV=production`
+- `EXPO_PUBLIC_APP_ENV=production`
+- `EXPO_PUBLIC_PWA_URL` (URL web a partager)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Build de distribution interne (testeurs)
 
-## Join the community
+### iOS + Android
 
-Join our community of developers creating universal apps.
+```bash
+npm run build:preview
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- iOS: distribution via TestFlight interne
+- Android: generation d'APK/AAB interne selon profil
+
+## Build de production Store
+
+### iOS (App Store)
+
+```bash
+npm run build:ios
+```
+
+### Android (Google Play)
+
+```bash
+npm run build:android
+```
+
+## Soumission stores
+
+### iOS
+
+```bash
+npm run submit:ios
+```
+
+### Android
+
+```bash
+npm run submit:android
+```
+
+## Checklist avant publication
+
+- SQL execute dans Supabase (voir `GO_LIVE_CHECKLIST.md`, incluant `waouh_tasks_multi_assign_setup.sql`, `waouh_daily_reports_activity_enhancement.sql`, `waouh_daily_report_reminders_setup.sql` et `waouh_crm_setup.sql`)
+- Tous les comptes internes ont un `user_profiles` valide (user_id/company_id/role/is_active)
+- Test multi-roles valide:
+  - login
+  - messages
+  - taches
+  - fichiers
+  - notifications
+  - work hub
+  - crm
+- Politique de confidentialite et support prepares pour les fiches store
+- Captures ecran iOS et Android prêtes
+
+## Infos de release deja configurees
+
+- iOS bundle id: `com.waouh.connect`
+- Android package: `com.waouh.connect`
+- EAS profiles:
+  - `preview`
+  - `production`
+  - `production-ios`
+  - `production-android`
+
+## Deploiement web PWA avec Vercel
+
+1. Importer le repository dans Vercel.
+2. Variables a renseigner dans Vercel (Environment Variables):
+   - `EXPO_PUBLIC_SUPABASE_URL`
+   - `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+   - `EXPO_PUBLIC_APP_ENV=production`
+   - `EXPO_PUBLIC_PWA_URL` (URL Vercel de production)
+3. Le projet contient deja:
+   - `vercel.json` (build `npm run build:web`, output `dist`, rewrite SPA vers `index.html`)
+   - script `npm run build:web`
+4. Deployer:
+   - chaque push genere une Preview URL
+   - merge sur `master` publie en production
